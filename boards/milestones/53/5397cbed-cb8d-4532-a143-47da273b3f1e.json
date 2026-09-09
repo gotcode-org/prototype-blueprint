@@ -1,0 +1,55 @@
+[
+  {
+    "id": "5397cbed-cb8d-4532-a143-47da273b3f1e",
+    "version": 1,
+    "title": "Release v0.1.0",
+    "slug": "m-5397cbed",
+    "status": "BACKLOG",
+    "description": "Milestone for v0.1.0",
+    "tasks": [],
+    "created_at": "2026-08-17T21:17:46.214562372-04:00",
+    "updated_at": "2026-08-17T21:17:46.214628149-04:00",
+    "completed_at": ""
+  },
+  {
+    "id": "5397cbed-cb8d-4532-a143-47da273b3f1e",
+    "version": 2,
+    "title": "Release v0.1.0",
+    "slug": "m-5397cbed",
+    "status": "ACTIVE",
+    "description": "Milestone for v0.1.0",
+    "tasks": [],
+    "created_at": "2026-08-17T21:17:46.214562372-04:00",
+    "updated_at": "2026-08-17T21:17:46.214974942-04:00",
+    "completed_at": ""
+  },
+  {
+    "id": "5397cbed-cb8d-4532-a143-47da273b3f1e",
+    "version": 3,
+    "title": "Release v0.1.0",
+    "slug": "m-5397cbed",
+    "status": "ACTIVE",
+    "description": "Milestone for v0.1.0",
+    "tasks": [
+      "9fb7efa0-136f-41f5-a86a-1ec00e9d0ce0"
+    ],
+    "created_at": "2026-08-17T21:17:46.214562372-04:00",
+    "updated_at": "2026-08-17T21:18:13.273909696-04:00",
+    "completed_at": ""
+  },
+  {
+    "id": "5397cbed-cb8d-4532-a143-47da273b3f1e",
+    "version": 4,
+    "title": "Release v0.1.0",
+    "slug": "m-5397cbed",
+    "status": "ACTIVE",
+    "description": "Milestone for v0.1.0",
+    "tasks": [
+      "9fb7efa0-136f-41f5-a86a-1ec00e9d0ce0",
+      "9341801b-058b-4a5a-ac6e-94f80c0b5984"
+    ],
+    "created_at": "2026-08-17T21:17:46.214562372-04:00",
+    "updated_at": "2026-08-17T21:18:29.528679535-04:00",
+    "completed_at": ""
+  }
+]
