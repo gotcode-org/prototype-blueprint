@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MetaBoard — Crucible Command Center</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <!-- Left Command Sidebar -->
+    <aside class="sidebar" aria-label="Command Sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-name">METABOARD</span>
+        </div>
+        <div class="brand-meta">
+          <span id="app-version" class="mono-pill"></span>
+          <span id="data-root" class="mono-pill muted" title="Resolved store data directory"></span>
+        </div>
+      </div>
+
+      <nav class="sidebar-section" aria-label="Views">
+        <div class="sidebar-label">Views</div>
+        <button id="nav-board" class="nav-item active" data-view="board" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">▤</span>
+          <span class="nav-text">Agile Board</span>
+          <span id="count-board" class="nav-badge">0</span>
+        </button>
+        <button id="nav-grid" class="nav-item" data-view="grid">
+          <span class="nav-icon" aria-hidden="true">▦</span>
+          <span class="nav-text">Data Grid</span>
+          <span id="count-grid" class="nav-badge">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Create</div>
+        <div class="sidebar-actions">
+          <button id="btn-new-task" class="cmd-btn cmd-primary">+ New Task</button>
+          <button id="btn-new-milestone" class="cmd-btn">+ New Milestone</button>
+          <button id="btn-new-pr" class="cmd-btn">+ New Pull Request</button>
+        </div>
+      </div>
+
+      <div class="sidebar-section sidebar-milestones">
+        <div class="sidebar-label">Milestone Scope</div>
+        <div id="sidebar-milestone-list" class="milestone-nav"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div id="sidebar-telemetry" class="telemetry-grid"></div>
+        <button id="btn-refresh" class="cmd-btn cmd-subtle" title="Reload board data from disk">↻ Reload Store</button>
+      </div>
+    </aside>
+
+    <!-- Main Command Workspace -->
+    <div class="main-column">
+      <header class="command-bar">
+        <div class="command-bar-left">
+          <h1 id="view-heading" class="view-heading">Agile Board</h1>
+          <span id="view-subtitle" class="view-subtitle"></span>
+        </div>
+        <div class="command-bar-controls">
+          <input id="search-input" type="search" placeholder="Search title, slug, assignee, tags, branch..." aria-label="Search items">
+
+          <select id="filter-type" aria-label="Filter by item type" class="control-select hidden">
+            <option value="all">All Types</option>
+            <option value="milestone">Milestones</option>
+            <option value="task">Tasks</option>
+            <option value="pr">Pull Requests</option>
+          </select>
+
+          <select id="filter-status" aria-label="Filter by status" class="control-select">
+            <option value="all">All Statuses</option>
+          </select>
+
+          <select id="filter-priority" aria-label="Filter by task priority" class="control-select">
+            <option value="all">All Priorities</option>
+            <option value="CRITICAL">CRITICAL</option>
+            <option value="HIGH">HIGH</option>
+            <option value="NORMAL">NORMAL</option>
+            <option value="LOW">LOW</option>
+          </select>
+
+          <button id="btn-clear-filters" class="cmd-btn cmd-subtle hidden" title="Reset active filters">Clear</button>
+        </div>
+      </header>
+
+      <main class="stage">
+        <!-- Agile Board View -->
+        <section id="view-board" class="board-stage" aria-label="Agile Board">
+          <div id="kanban-columns" class="kanban-columns"></div>
+        </section>
+
+        <!-- Data Grid View -->
+        <section id="view-grid" class="grid-stage hidden" aria-label="Data Grid">
+          <div id="grid-type-pills" class="grid-type-pills" role="tablist" aria-label="Filter item types"></div>
+          <div class="grid-scroll">
+            <table class="data-grid">
+              <thead>
+                <tr>
+                  <th data-sort="type">Type</th>
+                  <th data-sort="slug">Slug</th>
+                  <th data-sort="title">Title / Branches</th>
+                  <th data-sort="status">Status</th>
+                  <th data-sort="priority">Priority</th>
+                  <th data-sort="task_type">Task Type</th>
+                  <th data-sort="links">Milestone / Links</th>
+                  <th data-sort="owner">Assigned / Repo</th>
+                  <th data-sort="version">Ver</th>
+                  <th data-sort="updated_at">Updated</th>
+                </tr>
+              </thead>
+              <tbody id="grid-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Slide-over Item Editor Drawer -->
+    <aside id="editor-drawer" class="editor-drawer hidden" aria-label="Item Editor">
+      <div id="editor-content" class="editor-content"></div>
+    </aside>
+  </div>
+
+  <!-- Create / Confirm Modal -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title"></h2>
+        <button id="modal-close" class="icon-btn" aria-label="Close modal">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
